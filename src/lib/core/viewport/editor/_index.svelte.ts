@@ -101,6 +101,10 @@ export class EditorViewport extends Viewport<Three.OrthographicCamera> {
 		this.disposables.push(
 			$effect.root(() => {
 				$effect(() => {
+					if (this.state.document)
+						this.centerCamera(this.state.document);
+				});
+				$effect(() => {
 					// console.log('Building rects...');
 					this.rebuildRects(this.state.document?.rects ?? []);
 				});
@@ -109,11 +113,7 @@ export class EditorViewport extends Viewport<Three.OrthographicCamera> {
 					this.setSelection(this.state.document?.selection ?? new Set());
 				});
 				$effect(() => {
-					const prev_texture = this.image;
 					this.setTexture(this.state.viewport.mapCache.color);
-					if (this.image !== prev_texture) {
-						this.centerCamera();
-					}
 				});
 			}),
 		);
@@ -145,10 +145,10 @@ export class EditorViewport extends Viewport<Three.OrthographicCamera> {
 		this.camera.updateProjectionMatrix();
 	}
 
-	centerCamera() {
-		this.camera.position.x = this.image ? this.image.width / 2 : 0;
-		this.camera.position.y = this.image ? this.image.height / 2 : 0;
-		this.zoom = 1.5 / (this.image?.width ?? 512);
+	centerCamera(document: DocumentState) {
+		this.camera.position.x = document.width / 2;
+		this.camera.position.y = document.height / 2;
+		this.zoom = 1.5 / document.width;
 		this.needsCameraUpdate = true;
 	}
 
