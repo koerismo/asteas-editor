@@ -169,6 +169,24 @@ export class DocumentState implements AtlasFile {
 		this.#history.clear();
 	}
 
+	$setMap(key: keyof DocumentMaps, map?: VImageEither) {
+		const prev = this.maps[key];
+
+		this.#history.add({
+			type: 'set_map_' + key,
+			fastMerge: true,
+			run: true,
+
+			redo: () => {
+				this.maps[key] = map;
+			},
+
+			undo: () => {
+				this.maps[key] = prev;
+			}
+		})
+	}
+
 	$setSelection(indices: Iterable<number>) {
 		const prev = this.#selection;
 		const next = new Set(indices);
