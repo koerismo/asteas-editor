@@ -175,11 +175,11 @@ export class WeightConfig {
 	// perfect scale = 50.0,
 	// 2x smaller/larger = 0.5 * (50.0) = 25.0,
 	// 4x smaller/larger = 0.25 * (50.0) = 12.5
-	weight_scale = 50.0;
+	weight_scale = 70.0;
 	// 1x1 tiling = 0.0, 12x12 tiling = -0.144
 	weight_tiling = -0.001;
 	// The error margin within which matches can be randomized.
-	error_margin = 0.1;
+	error_margin = 0.5;
 }
 
 export class RectFitter {
@@ -303,7 +303,7 @@ export class RectFitter {
 		// fit_results.length = fit_count;
 
 		let best_score = -kFloatInf;
-		let best_index = -1;
+		// let best_index = -1;
 
 		const PushFit = (rect_idx: number, rotated: boolean): RectFitResult => {
 			return fit_results[fit_results.push(new RectFitResult(rect_idx, rotated)) - 1];
@@ -318,7 +318,7 @@ export class RectFitter {
 				if (result.score > best_score) {
 					// console.log('New best:', result.score, fit_results.length - 1)
 					best_score = result.score;
-					best_index = fit_results.length - 1;
+					// best_index = fit_results.length - 1;
 				}
 			}
 
@@ -329,7 +329,7 @@ export class RectFitter {
 
 				if (result.score > best_score) {
 					best_score = result.score;
-					best_index = fit_results.length - 1;
+					// best_index = fit_results.length - 1;
 				}
 			}
 		}
@@ -366,38 +366,33 @@ export class RectFitter {
 		const offset_x = (rect.mins.x + inset) / tex_size.x;
 		const offset_y = (rect.mins.y + inset) / tex_size.y;
 
-		const xB = scaling.x * -0.5 + 0.5; // basis
-		const yB = scaling.y * -0.5 + 0.5; // basis
-		const yiB = 1 - yB; // inverse basis
-		const xiB = 1 - xB; // inverse basis
-		const xM = scaling.x; // slope
-		const yM = scaling.y; // slope
-		const xiM = -xM; // inverse slope
-		const yiM = -yM; // inverse slope
-
-		// Create identity matrix
-		m.x[0] = xM;
+		// Matrix X <--> X
+		m.x[0] = scaling.x;
 		m.x[1] = 0;
-		m.y[0] = 0;
-		m.y[1] = yM;
-		m.z[0] = xB;
-		m.z[1] = yB;
 
-		// Rotate
-		if (rotation === 2) {
-			m.x[0] = xiM;
-			m.y[1] = yiM;
-			m.z[0] = xiB;
-			m.z[1] = yiB;
-		} else if (rotation) {
+		// Matrix Y <--> Y
+		m.y[0] = 0;
+		m.y[1] = scaling.y;
+
+		// Matrix basis
+		m.z[0] = scaling.x * -0.5 + 0.5;
+		m.z[1] = scaling.y * -0.5 + 0.5;
+
+		// Rotate 90°
+		if (rotation & 1) {
 			f32swap(m.x, m.y);
-			if (rotation > 0) {
-				m.x[1] = xiM;
-				m.z[1] = xiB;
-			} else {
-				m.y[0] = yiM;
-				m.z[0] = yiB;
-			}
+			m.y[0] *= -1;
+			m.z[0] = 1 - m.z[0];
+		}
+
+		// Rotate 180°
+		if (rotation & 2) {
+			m.x[0] *= -1;
+			m.x[1] *= -1;
+			m.y[0] *= -1;
+			m.y[1] *= -1;
+			m.z[0] = 1 - m.z[0];
+			m.z[1] = 1 - m.z[1];
 		}
 
 		// Scale

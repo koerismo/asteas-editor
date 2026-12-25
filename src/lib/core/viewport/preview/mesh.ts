@@ -206,7 +206,7 @@ export class ModelHotspotter {
 			if (rectIdx !== -1) {
 				let rotation = 0;
 				if (this.rects[rectIdx].CanRotate() && Math.random() > 0.5) rotation = 2;
-				if (output.rotated) rotation -= 1;
+				if (output.rotated) rotation += 1;
 
 				flipping.x = this.rects[rectIdx].CanReflect() && Math.random() > 0.5 ? -1 : 1;
 
