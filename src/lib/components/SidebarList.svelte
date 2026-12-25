@@ -79,7 +79,7 @@
 
 			if (!editor.document.selection.size)
 				return;
-			
+
 			editor.document.$commitActions();
 			editor.document.$rectsRemoveSelected();
 			editor.document.$commitActions();

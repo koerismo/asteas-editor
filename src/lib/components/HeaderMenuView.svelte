@@ -25,9 +25,13 @@
 		<Checkbox bind:checked={editor.viewport.enable3d}></Checkbox>
 	</label>
 	<label class={Styles.Row}>
+		<span>DirectX Format</span>
+		<Checkbox bind:checked={editor.viewport.useDxNormals3d}></Checkbox>
+	</label>
+	<!-- <label class={Styles.Row}>
 		<span>Enable Lighting</span>
 		<Checkbox bind:checked={editor.viewport.useLighting3d}></Checkbox>
-	</label>
+	</label> -->
 	<div class={Styles.Row}>
 		<span>Fit Scale</span>
 		<Picker bind:index={indexGetSet.value} options={['.25x', '.5x', '1x', '2x', '4x']}></Picker>

@@ -33,14 +33,18 @@
 				return;
 			}
 
-			document.maps[key] = maps.color;
+			document.$setMap(key, maps.color);
+			document.$commitActions();
 		});
 
 		return false;
 	}
 
-	function onclear(files: FileList | null) {
-		if (state.document) state.document.maps[key] = undefined;
+	function onclear() {
+		if (state.document) {
+			state.document.$setMap(key);
+			state.document.$commitActions();
+		};
 		return false;
 	}
 

@@ -34,6 +34,7 @@
 			radius: 0.0,
 			bevel: 8.0,
 			expo: 1.8,
+			extendEdges: false,
 			directx: false,
 		},
 
@@ -92,19 +93,18 @@
 
 		if (options.height.on) {
 			heightBaker.render();
-			editor.document.maps.height = heightBaker.getData();
-		} else {
-			editor.document.maps.height = undefined;
+			editor.document.$setMap('height', heightBaker.getData());
 		}
 
 		if (options.normals.on) {
 			normalBaker.render();
-			editor.document.maps.normal = normalBaker.getData();
+			editor.document.$setMap('normal', normalBaker.getData());
+
 			// TODO: Drive this in a less silly way
 			editor.viewport.useDxNormals3d = options.bake.directx;
-		} else {
-			editor.document.maps.normal = undefined;
 		}
+
+		editor.document.$commitActions();
 	}
 
 	function canSave() {
@@ -164,6 +164,10 @@
 		<label class={Styles.Row} title="The curvature of the bevel">
 			<span>Exponent</span>
 			<Numeric bind:value={options.bake.expo} min="0.1" max="4.0" step="0.1"></Numeric>
+		</label>
+		<label class={Styles.Row} title="Whether to extend the normals of rounded borders.">
+			<span>Extend Edges</span>
+			<Checkbox bind:checked={options.bake.extendEdges}></Checkbox>
 		</label>
 		<label class={Styles.Row} title="Whether to bake DirectX-format normals">
 			<span>DirectX Format</span>

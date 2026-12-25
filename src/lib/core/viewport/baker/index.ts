@@ -24,6 +24,7 @@ export interface BakerOptions {
 	radius?: number;
 	bevel?: number;
 	expo?: number;
+	extendEdges?: boolean;
 	intensity?: number;
 	directx?: boolean;
 }
@@ -32,6 +33,7 @@ type RectUniforms = ParamsToUniforms<{
 	uBevel: number;
 	uRadius: number;
 	uExpo: number;
+	uExtendEdges: boolean;
 	uIntensity: number;
 	uInvertY: boolean;
 }>;
@@ -52,6 +54,7 @@ const makeBakeMaterial = (mode: BakeMode) =>
 			uBevel: { value: 0.0 },
 			uRadius: { value: 0.0 },
 			uExpo: { value: 1.0 },
+			uExtendEdges: { value: false },
 			uIntensity: { value: 1.0 },
 			uInvertY: { value: false },
 		},
@@ -185,6 +188,7 @@ export class Baker {
 		uniforms.uRadius.value = this.options.radius ?? 0;
 		uniforms.uBevel.value = this.options.bevel ?? 0;
 		uniforms.uExpo.value = this.options.expo ?? 1;
+		uniforms.uExtendEdges.value = this.options.extendEdges ?? false;
 		uniforms.uIntensity.value = this.options.intensity ?? this.#getDefaultIntensity();
 		uniforms.uInvertY.value = this.options.directx ?? false;
 

@@ -8,6 +8,7 @@ varying vec2 vSize;
 uniform float uBevel;
 uniform float uExpo;
 uniform float uIntensity;
+uniform bool uExtendEdges;
 uniform bool uInvertY;
 
 float roundedSquareSdf(in vec2 pos, in vec2 size, in float radius) {
@@ -48,7 +49,7 @@ void main() {
 		vec3 rgb = vec3(depthColor);
 	#else
 		vec3 rgb = vec3(0.5, 0.5, 1.0);
-		if (depth < 1.0 && depth > 0.0) {
+		if (depth < 1.0 && (depth > 0.0 || uExtendEdges)) {
 			vec2 offset = roundedSquareNormal(deltaPos, halfSize, vRadius);
 			float expoDeriv = uExpo * pow(depthFac, uExpo - 1.0);
 			vec3 normal = normalize(vec3(offset * expoDeriv * uIntensity, 1.0));
